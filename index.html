@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111210">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Agenda de barbearia simples, privada e offline.">
+<title>Navalha — Agenda</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon" aria-hidden="true">✂</div><div><span class="brand-name">NAVALHA</span><span class="brand-sub">AGENDA DE BARBEARIA</span></div></div>
+    <button class="today-button" id="todayButton" type="button">Hoje</button>
+  </header>
+
+  <section class="overview">
+    <div class="eyebrow">SUA AGENDA</div>
+    <h1 id="greeting">Organize seu dia.</h1>
+    <p>Todos os horários em um só lugar.</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-label"><i class="dot gold"></i> Agendados</span><strong id="bookedCount">0</strong></div>
+      <div class="stat"><span class="stat-label"><i class="dot green"></i> Disponíveis</span><strong id="freeCount">24</strong></div>
+      <div class="stat-progress" aria-hidden="true"><span id="progressBar"></span></div>
+    </div>
+  </section>
+
+  <section class="calendar" aria-label="Selecione a data">
+    <div class="calendar-title">
+      <div class="month-heading"><h2 id="monthLabel"></h2><span id="yearLabel"></span></div>
+      <div class="calendar-actions">
+        <button id="prevWeek" type="button" class="icon-button" aria-label="Semana anterior">‹</button>
+        <label class="icon-button date-jump" aria-label="Escolher uma data">▦<input id="datePicker" type="date" aria-label="Escolher uma data"></label>
+        <button id="nextWeek" type="button" class="icon-button" aria-label="Próxima semana">›</button>
+      </div>
+    </div>
+    <div class="week" id="week"></div>
+  </section>
+
+  <section class="schedule" aria-labelledby="dayTitle">
+    <div class="schedule-header">
+      <div><h2 id="dayTitle"></h2><p id="daySubtitle"></p></div>
+      <button class="filter" id="filterButton" type="button" aria-pressed="false">Ver agendados</button>
+    </div>
+    <div id="slots" class="slots" aria-live="polite"></div>
+  </section>
+  <footer><span class="dot green"></span> Agenda salva neste aparelho <span>·</span> Sem internet necessária após a primeira visita</footer>
+</main>
+<div class="bottom-bar"><button id="newButton" class="primary" type="button"><span class="plus">+</span> Novo agendamento</button></div>
+
+<dialog id="bookingDialog" aria-labelledby="dialogTitle">
+  <form id="bookingForm">
+    <div class="sheet-grip"></div>
+    <div class="sheet-header"><div><span class="eyebrow">NAVALHA</span><h2 id="dialogTitle">Novo agendamento</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="Fechar">×</button></div>
+    <label for="clientName">Nome do cliente</label>
+    <input type="text" id="clientName" name="clientName" placeholder="Ex.: João Silva" required maxlength="80" autocomplete="off">
+    <div class="form-grid">
+      <div><label for="bookingDate">Data</label><input type="date" id="bookingDate" name="bookingDate" required></div>
+      <div><label for="bookingTime">Horário</label><select id="bookingTime" name="bookingTime" required></select></div>
+    </div>
+    <p class="form-note">Cada horário reserva 30 minutos.</p>
+    <p id="formError" role="alert" hidden></p>
+    <button class="primary" id="saveButton" type="submit">Confirmar agendamento</button>
+    <button type="button" class="danger-button" id="deleteButton" hidden>Cancelar agendamento</button>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="app.js" defer></script>
+</body>
+</html>
